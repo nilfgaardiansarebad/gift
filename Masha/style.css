@@ -1,0 +1,657 @@
+/* Базовые стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --rose-gold: #b76e79;
+    --light-rose: #fdf6f6;
+    --dark-rose: #a85c67;
+    --wood-brown: #5a4a42;
+    --light-brown: #8b7355;
+    --gold: #d4af37;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--wood-brown);
+    background: var(--light-rose);
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+/* Анимированный фон */
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, 
+        rgba(253, 246, 246, 0.9) 0%, 
+        rgba(255, 240, 240, 0.8) 50%, 
+        rgba(248, 232, 232, 0.9) 100%);
+    z-index: -2;
+    animation: gradientShift 10s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.95; }
+}
+
+/* Цветочные рамки */
+.floral-frame {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 300px;
+    z-index: -1;
+    opacity: 0.1;
+    background-size: contain;
+    background-repeat: no-repeat;
+    animation: float 20s ease-in-out infinite;
+}
+
+.left-frame {
+    left: 0;
+    background-image: url('images/floral-left.png');
+    background-position: left center;
+}
+
+.right-frame {
+    right: 0;
+    background-image: url('images/floral-right.png');
+    background-position: right center;
+}
+
+/* Если нет картинок с цветами, используем градиент */
+.floral-frame:not([style*="background-image"]) {
+    background: linear-gradient(45deg, transparent 0%, var(--rose-gold) 100%);
+    opacity: 0.05;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Прелоадер */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--light-rose);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+.ring {
+    width: 80px;
+    height: 80px;
+    border: 4px solid var(--rose-gold);
+    border-top: 4px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Навигация */
+#mainNav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    padding: 1rem 0;
+    transition: all 0.3s ease;
+}
+
+#mainNav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 2rem;
+}
+
+#mainNav a {
+    text-decoration: none;
+    color: var(--wood-brown);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+#mainNav a:hover {
+    color: var(--rose-gold);
+    background: rgba(183, 110, 121, 0.1);
+}
+
+/* Главная обложка */
+#cover {
+    background: linear-gradient(135deg, 
+        rgba(253, 246, 246, 0.95) 0%, 
+        rgba(255, 240, 240, 0.9) 100%);
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cover-content {
+    text-align: center;
+    max-width: 800px;
+    padding: 0 2rem;
+}
+
+.heart-animation {
+    font-size: 4rem;
+    margin-bottom: 2rem;
+    animation: heartbeat 2s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--rose-gold);
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: var(--light-brown);
+    margin-bottom: 3rem;
+    font-style: italic;
+}
+
+.wedding-date {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 1.5rem;
+    border-radius: 15px;
+    display: inline-block;
+    margin-bottom: 3rem;
+    box-shadow: 0 5px 20px rgba(149, 94, 94, 0.1);
+}
+
+.date-text {
+    font-size: 1.2rem;
+    color: var(--rose-gold);
+    font-weight: bold;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+    font-size: 2rem;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+    40% { transform: translateX(-50%) translateY(-10px); }
+    60% { transform: translateX(-50%) translateY(-5px); }
+}
+
+/* Стихи и цитаты */
+.poem-section {
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, var(--white) 0%, var(--light-rose) 100%);
+    text-align: center;
+}
+
+.poem-content {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.quotes {
+    font-size: 3rem;
+    color: var(--rose-gold);
+    opacity: 0.3;
+    font-family: 'Playfair Display', serif;
+}
+
+#dynamicPoem {
+    font-family: 'Marck Script', cursive;
+    font-size: 1.8rem;
+    line-height: 1.6;
+    color: var(--wood-brown);
+    margin: 2rem 0;
+    animation: fadeIn 2s ease-in;
+}
+
+/* История с таймлайном */
+.story-section {
+    padding: 4rem 2rem;
+    background: var(--white);
+}
+
+.section-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--rose-gold);
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: var(--rose-gold);
+}
+
+.timeline {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--rose-gold);
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    margin-bottom: 4rem;
+    position: relative;
+    width: 100%;
+}
+
+.timeline-date {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--rose-gold);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    font-weight: bold;
+    top: -20px;
+    z-index: 2;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.timeline-content {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(149, 94, 94, 0.1);
+    border: 1px solid rgba(183, 110, 121, 0.1);
+    width: 45%;
+    margin-left: 55%;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+    margin-left: 0;
+    margin-right: 55%;
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.reversed {
+    direction: rtl;
+}
+
+.reversed > * {
+    direction: ltr;
+}
+
+.story-text h3 {
+    color: var(--rose-gold);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    font-family: 'Playfair Display', serif;
+}
+
+.poem-text {
+    font-family: 'Marck Script', cursive;
+    font-size: 1.2rem;
+    color: var(--light-brown);
+    margin: 1rem 0;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+.important-date {
+    background: rgba(183, 110, 121, 0.1);
+    padding: 1rem;
+    border-radius: 10px;
+    border-left: 4px solid var(--rose-gold);
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+.dramatic-text {
+    font-size: 1.1rem;
+    color: var(--rose-gold);
+    font-weight: bold;
+    margin-top: 1rem;
+    text-align: center;
+    font-style: italic;
+}
+
+.story-image img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(183, 110, 121, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.story-image img:hover {
+    transform: scale(1.03);
+}
+
+.image-caption {
+    text-align: center;
+    margin-top: 1rem;
+    font-style: italic;
+    color: var(--light-brown);
+}
+
+/* Особые моменты */
+.moments-section {
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, var(--light-rose) 0%, var(--white) 100%);
+}
+
+.moments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.moment-card {
+    background: var(--white);
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(149, 94, 94, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(183, 110, 121, 0.1);
+}
+
+.moment-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(183, 110, 121, 0.2);
+}
+
+.moment-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.moment-card h3 {
+    color: var(--rose-gold);
+    margin-bottom: 1rem;
+    font-family: 'Playfair Display', serif;
+}
+
+/* Галерея */
+.gallery-section {
+    padding: 4rem 2rem;
+    background: var(--white);
+}
+
+.gallery-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(183, 110, 121, 0.8));
+    color: white;
+    padding: 1.5rem 1rem 1rem;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.gallery-item:hover .gallery-overlay {
+    transform: translateY(0);
+}
+
+/* Пожелания */
+.wishes-section {
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, var(--light-rose) 0%, var(--white) 100%);
+}
+
+.wishes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.wish-card {
+    background: var(--white);
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(149, 94, 94, 0.1);
+    border: 2px solid transparent;
+    position: relative;
+}
+
+.wish-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    margin: -2px;
+    border-radius: inherit;
+    background: linear-gradient(45deg, var(--rose-gold), var(--gold));
+}
+
+.wish-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Подарок */
+.gift-section {
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, var(--rose-gold) 0%, var(--dark-rose) 100%);
+    color: white;
+    text-align: center;
+}
+
+.gift-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.gift-message {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.gift-poem {
+    font-family: 'Marck Script', cursive;
+    font-size: 1.5rem;
+    margin: 2rem 0;
+    line-height: 1.6;
+}
+
+.gift-box {
+    position: relative;
+    display: inline-block;
+    margin-top: 2rem;
+}
+
+.ribbon {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 30px;
+    background: var(--gold);
+    clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%);
+}
+
+.gift-btn {
+    background: linear-gradient(45deg, var(--gold), #ffd700);
+    color: var(--wood-brown);
+    border: none;
+    padding: 1.2rem 2.5rem;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: bold;
+}
+
+.gift-btn:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Футер */
+footer {
+    background: var(--wood-brown);
+    color: var(--light-rose);
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.footer-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.footer-date {
+    margin-top: 1rem;
+    opacity: 0.8;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 1s ease-in;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .main-title { font-size: 2.5rem; }
+    .subtitle { font-size: 1.2rem; }
+    
+    .timeline::before { left: 30px; }
+    .timeline-date { left: 30px; transform: none; }
+    .timeline-content { 
+        width: calc(100% - 80px); 
+        margin-left: 80px; 
+    }
+    .timeline-item:nth-child(even) .timeline-content { 
+        margin-right: 0; 
+        margin-left: 80px; 
+    }
+    
+    .story-grid { grid-template-columns: 1fr; }
+    .floral-frame { display: none; }
+    
+    #mainNav ul { 
+        flex-direction: column; 
+        gap: 0.5rem; 
+        padding: 0 1rem;
+    }
+    
+    .gift-btn { 
+        font-size: 1.1rem; 
+        padding: 1rem 2rem; 
+    }
+    
+    #dynamicPoem { font-size: 1.4rem; }
+    .section-title { font-size: 2rem; }
+}
